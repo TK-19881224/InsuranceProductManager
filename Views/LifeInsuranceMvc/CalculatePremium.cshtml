@@ -1,0 +1,11 @@
+@{
+    var customer = (InsuranceProductManager.Models.Customer)ViewBag.Customer!;
+    var policy = (InsuranceProductManager.Models.InsurancePolicy)ViewBag.Policy!;
+    var premium = (decimal)(ViewBag.AnnualPremium ?? 0m);
+}
+
+<h2>保険料計算結果</h2>
+<p>顧客名: @customer.Name (@customer.CustomerId)</p>
+<p>契約名: @policy.PlanName</p>
+<p>保障額: @policy.CoverageAmount:C</p>
+<p>年間保険料: @premium:C</p>

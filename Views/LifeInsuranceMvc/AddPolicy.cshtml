@@ -1,0 +1,27 @@
+@model InsuranceProductManager.Models.InsurancePolicy
+
+<h2>保険契約登録</h2>
+
+<form asp-action="AddPolicy" method="post">
+    <div>
+        <label>契約者ID</label>
+        <input asp-for="CustomerId" />
+    </div>
+    <div>
+        <label>プラン名</label>
+        <input asp-for="PlanName" />
+    </div>
+    <div>
+        <label>保障額</label>
+        <input asp-for="CoverageAmount" type="number" />
+    </div>
+    <div>
+        <label>開始日</label>
+        <input asp-for="StartDate" type="date" />
+    </div>
+    <div>
+        <label>終了日</label>
+        <input asp-for="EndDate" type="date" />
+    </div>
+    <button type="submit">登録</button>
+</form>

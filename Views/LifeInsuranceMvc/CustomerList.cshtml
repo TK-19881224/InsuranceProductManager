@@ -1,0 +1,38 @@
+@model IEnumerable<InsuranceProductManager.Models.Customer>
+  
+<h2>顧客一覧</h2>
+
+@if (Model != null && Model.Any())
+{
+    <table border="1" cellpadding="5">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>名前</th>
+                <th>メール</th>
+                <th>生年月日</th>
+                <th>年齢</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var customer in Model)
+            {
+                <tr>
+                    <td>@customer.CustomerId</td>
+                    <td>@customer.Name</td>
+                    <td>@customer.Email</td>
+                    <td>@customer.BirthDate.ToString("yyyy-MM-dd")</td>
+                    <td>@customer.GetAge()</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>登録された顧客はまだいません。</p>
+}
+
+<p>
+    <a asp-controller="Customer" asp-action="AddCustomer">新規登録へ戻る</a>
+</p>

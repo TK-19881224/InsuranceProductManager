@@ -1,0 +1,24 @@
+@model IEnumerable<InsuranceProductManager.Models.InsurancePolicy>
+
+<h2>顧客 @ViewBag.CustomerId の有効契約一覧</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>契約ID</th>
+            <th>プラン名</th>
+            <th>保険料</th>
+            <th>保障額</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var policy in Model)
+    {
+        <tr>
+            <td>@policy.PolicyId</td>
+            <td>@policy.PlanName</td>
+            <td>@policy.Premium</td>
+            <td>@policy.CoverageAmount</td>
+        </tr>
+    }
+    </tbody>
+</table>

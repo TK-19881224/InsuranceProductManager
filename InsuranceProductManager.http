@@ -1,0 +1,6 @@
+@InsuranceProductManager_HostAddress = http://localhost:5269
+
+GET {{InsuranceProductManager_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

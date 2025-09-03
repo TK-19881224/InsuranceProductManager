@@ -1,0 +1,22 @@
+@model IEnumerable<InsuranceProductManager.Models.Customer>
+
+<h2>顧客一覧</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>顧客ID</th>
+            <th>名前</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var customer in Model)
+    {
+        <tr>
+            <td>@customer.CustomerId</td>
+            <td>@customer.Name</td>
+            <td>@customer.Email</td>
+        </tr>
+    }
+    </tbody>
+</table>
